@@ -1,5 +1,12 @@
 # Change log
 
+## 2026-11-10, later (Kyle; from team review)
+- Added an underlying cost u x k_t per month to 04_dev_example.py (UMD re-formation plus rebalancing after NAV drift),
+  charged to both strategies in proportion to exposure. Base u = 50 bp (close to Novy-Marx and Velikov 2016, about
+  48 bp/month for UMD); sensitivity 0 and 25 bp. Reason: mean exposure is 0.88 (managed) vs 0.60 (baseline), so these
+  costs do not cancel. Removed the claim that the baseline trades only at inception.
+- Dev result (design check): net Sharpe managed 0.36 vs baseline 0.15 at u = 50 (0.91 vs 0.53 at u = 0); break-even u ~ 108 bp.
+
 ## 2026-11-10 (Kyle)
 - Added `03_get_momentum_deciles.py`: downloads the Ken French 10 portfolios formed on prior (2-12) returns,
   daily and monthly, for the secondary leg-level specification (response to proposal feedback on stock-level scaling).

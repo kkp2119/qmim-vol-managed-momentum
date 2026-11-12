@@ -28,6 +28,9 @@ K_MAX = 2.0              # exposure cap: k = $ in each leg per $1 NAV, gross = 2
 COST_BP = (10, 25, 50)   # ASSUMED scaling cost per dollar traded (both legs); base case 10 bp
 FIN_SPREAD = 0.0050      # ASSUMED long-leg financing spread over RF, per year
 BORROW_FEE = 0.0025      # ASSUMED short-leg borrow fee, per year
+UNDERLYING_BP = (50, 0, 25)  # ASSUMED underlying cost per unit of k per month: UMD re-formation plus rebalancing
+                             # after NAV drift; base case 50 bp ~ Novy-Marx and Velikov (2016) estimate of ~48 bp/month
+                             # for UMD. Charged to BOTH strategies in proportion to exposure, so it does not cancel.
 GRID = [(s, c) for s in (0.06, 0.08, 0.10, 0.12) for c in (2.0, 3.0)]
 
 HERE = Path(__file__).resolve().parent
@@ -94,11 +97,13 @@ def run_rule(r: pd.Series, sig: pd.Series, sigma_star: float, k_max: float) -> p
     return df
 
 
-def net_of_costs(df: pd.DataFrame, k_col: str, ret_col: str, cost_bp: float) -> pd.Series:
+def net_of_costs(df: pd.DataFrame, k_col: str, ret_col: str, cost_bp: float,
+                 underlying_bp: float = UNDERLYING_BP[0]) -> pd.Series:
     dk = df[k_col].diff().abs().fillna(df[k_col].abs())          # first month: build the position
-    scaling_cost = (cost_bp / 1e4) * 2 * dk                       # both legs traded
+    scaling_cost = (cost_bp / 1e4) * 2 * dk                       # both legs traded when k changes
+    underlying = df[k_col] * underlying_bp / 1e4                   # re-formation + drift rebalancing, per month
     financing = df[k_col] * (FIN_SPREAD + BORROW_FEE) / 12
-    return df[ret_col] - scaling_cost - financing
+    return df[ret_col] - scaling_cost - underlying - financing   # no netting between components (conservative)
 
 
 def md_table(rows: list[dict], fmt: str = "{:.2f}") -> str:
@@ -119,8 +124,9 @@ def main() -> None:
              f"Rule: k_t = min(sigma*/sigma_hat_(t-1), k_max), sigma_hat from the last {WINDOW} daily UMD returns "
              f"through the end of month t-1. Proposed sigma* = {SIGMA_STAR:.0%}, k_max = {K_MAX:g}.",
              "Baseline: constant k_bar x UMD, k_bar chosen so baseline volatility equals managed volatility on the same months.",
-             f"Assumed costs: scaling {COST_BP[0]} bp per $ traded on both legs (2|dk|); financing "
-             f"{(FIN_SPREAD + BORROW_FEE):.2%} p.a. x k, charged to both strategies.", ""]
+             f"Assumed costs: scaling {COST_BP[0]} bp per $ traded on both legs (2|dk|); underlying {UNDERLYING_BP[0]} bp per "
+             f"unit of k per month (UMD re-formation and NAV-drift rebalancing); financing {(FIN_SPREAD + BORROW_FEE):.2%} p.a. x k. "
+             "Underlying and financing costs are charged to both strategies in proportion to exposure.", ""]
 
     # ---- 1. parameter diagnostics (exposure feasibility only; no return-based tuning)
     grid = []
@@ -144,21 +150,31 @@ def main() -> None:
     rows = [dict(strategy="UMD (k = 1)", **stats(df.r)),
             dict(strategy=f"Baseline k_bar = {k_bar:.3f}, net", **stats(df.net_B)),
             dict(strategy="Managed, gross", **stats(df.gross)),
-            dict(strategy="Managed, net (10 bp)", **stats(df.net_M))]
+            dict(strategy=f"Managed, net (c {COST_BP[0]}, u {UNDERLYING_BP[0]})", **stats(df.net_M))]
     a, b, t_a, L = newey_west_alpha(df.gross, df.r)
     turnover = df.k.diff().abs().mean()
     breakeven = None
-    gap = (df.net_M.mean() - df.net_B.mean()) * 1e4                       # bp per month at 10 bp
+    gap = (df.net_M.mean() - df.net_B.mean()) * 1e4                       # bp per month at base costs
     per_bp = (2 * df.k.diff().abs().fillna(df.k.abs())).mean()            # cost per 1 bp of c, in bp/month
     if per_bp > 0:
         breakeven = COST_BP[0] + gap / per_bp
+    sens = []
+    for u in sorted(UNDERLYING_BP):
+        m, bb = net_of_costs(df, "k", "gross", COST_BP[0], u), net_of_costs(df, "k_bar", "base", COST_BP[0], u)
+        sens.append(f"u = {u} bp: Sharpe managed {np.sqrt(12) * m.mean() / m.std():.2f} vs baseline "
+                    f"{np.sqrt(12) * bb.mean() / bb.std():.2f}, gap {(m.mean() - bb.mean()) * 1e4:.1f} bp/month")
+    be_u = UNDERLYING_BP[0] + gap / (df.k.mean() - k_bar) if df.k.mean() > k_bar else float("nan")
     lines += [f"## 2. Primary specification ({df.index[0]} to {df.index[-1]}, {len(df)} months)", md_table(rows), "",
               f"- Mean k = {df.k.mean():.2f}; months at cap = {100 * (df.k >= K_MAX - 1e-12).mean():.1f}%; "
               f"mean |dk| per month = {turnover:.3f}.",
               f"- Spanning regression (gross): r_M = {1200 * a:.2f}% p.a. + {b:.2f} x UMD; HAC t(alpha) = {t_a:.2f} "
               f"(Newey-West, L = {L}).",
-              f"- Net mean gap managed - baseline at 10 bp: {gap:.1f} bp/month; "
-              + (f"break-even scaling cost ~ {breakeven:.0f} bp per $ traded." if breakeven is not None else ""),
+              f"- Mean exposure: managed {df.k.mean():.2f} vs baseline {k_bar:.2f}, so the managed strategy bears more of the "
+              "underlying cost; costs do not cancel.",
+              f"- Net mean gap managed - baseline at base costs: {gap:.1f} bp/month; "
+              + (f"break-even scaling cost ~ {breakeven:.0f} bp per $ traded; " if breakeven is not None else "")
+              + f"break-even underlying cost ~ {be_u:.0f} bp per unit of k per month.",
+              "- Underlying-cost sensitivity: " + "; ".join(sens) + ".",
               "- Development statistics are for design checks only; inference is reported on 2000-2026 after the freeze.", ""]
 
     # ---- 3. secondary leg-level specification (if decile data present)
