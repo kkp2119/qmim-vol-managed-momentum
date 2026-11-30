@@ -1,5 +1,40 @@
 # Change log
 
+## 2026-11-30 (Kyle)
+- Added `05_evaluate.py` (evaluation of the specification frozen at the design review, Nov 12) and the development
+  self-check `outputs/selfcheck_dev*`, committed as `ed24db8` before the evaluation sample was read. The self-check on
+  1927-1999 reproduces `outputs/dev_example.md` (k_bar 0.601, net Sharpe 0.36 vs 0.15, t(alpha) 4.43).
+- **Evaluation run once**: 2026-11-30 08:56 EST, code at commit `ed24db8` (no uncommitted changes), bootstrap seed 5220,
+  sample 2000-01 to 2026-08 (320 months). No `--rerun`. Results: `outputs/evaluation_results.md`, `outputs/eval_*`.
+- Headline numbers (copied from `outputs/evaluation_results.md`):
+  - Test 1 (gross spanning regression): alpha = 1.93% p.a., beta = 0.34, HAC t(alpha) = 2.90 (L = 5, T = 320);
+    95% interval [0.62%, 3.23%] p.a. Interval above zero: supports the hypothesis.
+  - Test 2 (net, c 10 bp, u 50 bp): Sharpe managed -0.14 vs baseline -0.26; difference 0.11; bootstrap 95% interval
+    [-0.05, 0.27] (s.e. 0.08; 9.4% of resamples <= 0). Interval contains zero: inconclusive. Both net Sharpe ratios are
+    negative at base costs (gross Sharpe: managed 0.40, UMD and baseline 0.13).
+  - Test 3 (net): worst month managed -10.57% (2001-01) vs baseline -20.99% (2009-04); maximum drawdown 36.53% vs 65.67%.
+  - Break-even: scaling cost c = 189 bp per dollar traded. Break-even u is not defined (the script prints nan): mean
+    exposure is 0.52 for the managed strategy vs 0.60 for the baseline in this sample, so a higher u widens the mean gap
+    (10.82 / 12.78 / 14.73 bp per month at u = 0 / 25 / 50, c = 10) instead of closing it.
+  - Robustness 1 (volatility window; net Sharpe managed vs baseline, difference, bootstrap interval; alpha, t):
+    21 days: -0.22 vs -0.26, 0.03, [-0.15, 0.21]; 1.97% p.a., t = 2.66.
+    252 days: -0.13 vs -0.26, 0.13, [-0.03, 0.28]; 1.77% p.a., t = 2.79.
+  - Robustness 2 (excluding 2001-01 and 2009-03 to 2009-05; 316 months): net Sharpe managed -0.03 vs baseline -0.08,
+    difference 0.05, interval [-0.08, 0.17] (inconclusive); alpha = 1.39% p.a., t = 2.99; worst month -5.17% vs -10.22%;
+    maximum drawdown 30.48% vs 49.06%.
+  - Secondary (leg-level weights, gross Sharpe): EW legs constant 0.07, vol-managed 0.32; IV legs constant 0.06,
+    vol-managed 0.31; IV minus EW (both vol-managed) -0.00, bootstrap interval [-0.03, 0.02].
+- Implementation notes:
+  (a) Each strategy starts in Jan 2000 and pays the cost of building its position in that month, as in step 4.
+  (b) Break-even scaling cost uses the difference in trading between the two strategies (step 4 ignored the baseline's
+      first-month trade: 115 vs 116 bp on 1927-1999).
+  (c) For the 21- and 252-day windows, k_bar is re-matched on 1927-1999.
+- Deviations from the design review: none in the specification (rule, baseline, tests, bootstrap, costs, robustness
+  months and secondary comparison were checked against the design review text). Two points to keep in mind when reading
+  the results: the pre-specified break-even u cannot be given as a number in this sample (above); and k_bar was matched
+  on 1927-1999 and frozen, so gross volatility is not equal in the evaluation sample (managed 6.71% vs baseline 10.61%
+  p.a.) and Test 3 compares losses at unequal volatility.
+
 ## 2026-11-10, later (Kyle; from team review)
 - Added an underlying cost u x k_t per month to 04_dev_example.py (UMD re-formation plus rebalancing after NAV drift),
   charged to both strategies in proportion to exposure. Base u = 50 bp (close to Novy-Marx and Velikov 2016, about
