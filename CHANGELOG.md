@@ -1,5 +1,12 @@
 # Change log
 
+## 2026-11-30, later (Kyle)
+- Added `06_posthoc_diagnostics.py` and `outputs/posthoc_diagnostics.md` / `.json`: post hoc diagnostics for the final
+  slides (return decomposition, crash losses at equal volatility, underlying-cost thresholds, development-sample
+  quintile chart). Computed from the saved monthly series `outputs/eval_monthly_series.csv` (and 1927-1999 data for the
+  quintile chart). The evaluation was not re-run and `outputs/evaluation_results.md` is unchanged. These numbers are
+  not pre-specified tests.
+
 ## 2026-11-30 (Kyle)
 - Added `05_evaluate.py` (evaluation of the specification frozen at the design review, Nov 12) and the development
   self-check `outputs/selfcheck_dev*`, committed as `ed24db8` before the evaluation sample was read. The self-check on

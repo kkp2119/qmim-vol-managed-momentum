@@ -18,6 +18,7 @@ pip install -r requirements.txt
 | 3 | `03_get_momentum_deciles.py` | Kyle (Person 2) | Ken French 10 momentum deciles (download) | `data/clean/mom10_*.csv`, section in `DATA_REPORT.md` |
 | 4 | `04_dev_example.py` | Kyle (Person 2) | `data/clean/*.csv`, **1927-1999 only** | `outputs/dev_example.md` |
 | 5 | `05_evaluate.py` | Kyle (Person 2), run Nov 30; Aryan (Person 3) to review | `data/clean/*.csv` | `outputs/evaluation_results.md`, `outputs/eval_*` |
+| 6 | `06_posthoc_diagnostics.py` | Kyle (Person 2) | `outputs/eval_monthly_series.csv` (and `data/clean/merged_*.csv`, 1927-1999 only) | `outputs/posthoc_diagnostics.md`, `outputs/posthoc_diagnostics.json` |
 
 Step 5 evaluates the specification frozen at the design review (Nov 12, 2026):
 ```bash
@@ -26,6 +27,9 @@ python 05_evaluate.py --sample eval   # evaluation run, 2000-01 to 2026-08; repe
 ```
 The evaluation is run once: if `outputs/evaluation_results.md` exists, the script refuses to run. A correction needs
 `--rerun "reason"` and a CHANGELOG entry.
+
+The numbers from step 6 are post hoc: they were computed after the evaluation run from the saved monthly series and
+are not pre-specified tests.
 
 ## Data conventions (please follow in later scripts)
 - Returns are **decimals** (0.01 = 1%). Monthly rows are dated at **month end**.

@@ -1,0 +1,103 @@
+{
+  "months": 320,
+  "first": "2000-01",
+  "last": "2026-08",
+  "dev_quintiles": [
+    {
+      "quintile": 1,
+      "months": 175,
+      "trailing vol % p.a.": 4.102702116796943,
+      "next-month mean % p.a.": 11.379428571428571,
+      "next-month vol % p.a.": 7.377274918401434
+    },
+    {
+      "quintile": 2,
+      "months": 174,
+      "trailing vol % p.a.": 5.789964026420657,
+      "next-month mean % p.a.": 14.77655172413793,
+      "next-month vol % p.a.": 9.154239305878148
+    },
+    {
+      "quintile": 3,
+      "months": 174,
+      "trailing vol % p.a.": 7.151068055661343,
+      "next-month mean % p.a.": 11.333793103448278,
+      "next-month vol % p.a.": 10.676140445201193
+    },
+    {
+      "quintile": 4,
+      "months": 174,
+      "trailing vol % p.a.": 9.641291421071726,
+      "next-month mean % p.a.": 7.48896551724138,
+      "next-month vol % p.a.": 13.140822163614365
+    },
+    {
+      "quintile": 5,
+      "months": 175,
+      "trailing vol % p.a.": 17.37104050600425,
+      "next-month mean % p.a.": 0.8688000000000012,
+      "next-month vol % p.a.": 28.406661666490884
+    }
+  ],
+  "decomposition": {
+    "managed": {
+      "gross": 2.6908650000000005,
+      "scaling cost": -0.10329379499999998,
+      "underlying cost": -3.1365782437500003,
+      "financing": -0.39207228046875003,
+      "net": -0.9410793192187499
+    },
+    "baseline": {
+      "gross": 1.3519575000000001,
+      "scaling cost": -0.0045071775,
+      "underlying cost": -3.605742,
+      "financing": -0.45071775,
+      "net": -2.7090094275000003
+    }
+  },
+  "wealth": {
+    "managed gross": 1.928663631716844,
+    "baseline gross": 1.2285978041381431,
+    "managed net": 0.7330822972099781,
+    "baseline net": 0.41530425488744865
+  },
+  "equal_vol": {
+    "scale": 0.6330832312937035,
+    "k_bar_equal_vol": 0.38045579942857016,
+    "baseline gross": {
+      "mean % p.a.": 0.855901622671757,
+      "vol % p.a.": 6.714133704086093,
+      "Sharpe": 0.12747759582906007,
+      "worst month %": -13.072472334660553,
+      "max drawdown %": 26.019133849928057
+    },
+    "baseline net": {
+      "mean % p.a.": -1.7150284419668054,
+      "vol % p.a.": 6.71388182509076,
+      "Sharpe": -0.255445133924981,
+      "worst month %": -13.286478721839124,
+      "max drawdown %": 47.911716420674345
+    },
+    "managed gross": {
+      "mean % p.a.": 2.6908650000000005,
+      "vol % p.a.": 6.714133704086093,
+      "Sharpe": 0.40077620115941265,
+      "worst month %": -10.3379,
+      "max drawdown %": 13.010258487058001
+    },
+    "managed net": {
+      "mean % p.a.": -0.94104375,
+      "vol % p.a.": 6.666816850250389,
+      "Sharpe": -0.14115338266187058,
+      "worst month %": -10.5717,
+      "max drawdown %": 36.52605105389966
+    },
+    "baseline net worst month": "2009-04",
+    "managed net worst month": "2001-01"
+  },
+  "u_thresholds": {
+    "net Sharpe equal (managed = baseline)": 93.57027902529137,
+    "managed net Sharpe = 0": 34.998312713958896,
+    "baseline net Sharpe = 0": 12.434785579500684
+  }
+}
