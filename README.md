@@ -17,7 +17,7 @@ pip install -r requirements.txt
 | 2 | `02_data_summary.py` | Kyle (Person 2) | `data/clean/merged_*.csv` | `outputs/data_summary.md`, `outputs/*.png` |
 | 3 | `03_get_momentum_deciles.py` | Kyle (Person 2) | Ken French 10 momentum deciles (download) | `data/clean/mom10_*.csv`, section in `DATA_REPORT.md` |
 | 4 | `04_dev_example.py` | Kyle (Person 2) | `data/clean/*.csv`, **1927-1999 only** | `outputs/dev_example.md` |
-| 5 | `05_evaluate.py` | Aryan (Person 3) | `data/clean/*.csv` | `outputs/evaluation_results.md`, `outputs/eval_*` |
+| 5 | `05_evaluate.py` | Kyle (Person 2), run Nov 30; Aryan (Person 3) to review | `data/clean/*.csv` | `outputs/evaluation_results.md`, `outputs/eval_*` |
 
 Step 5 evaluates the specification frozen at the design review (Nov 12, 2026):
 ```bash
