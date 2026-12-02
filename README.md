@@ -56,6 +56,8 @@ are not pre-specified tests.
 - `data/raw/`: original Ken French zip files (public data, kept for reproducibility)
 - `data/clean/`: parsed CSVs
 - `outputs/`: tables and figures
+- `research_methodology.md`: plain-language note on the rationale, what the tests establish,
+  limitations and future work (Daniel)
 
 ## Disclosure
 Generative AI tools (Claude) were used to help draft code and documentation; all outputs were checked by the team.
