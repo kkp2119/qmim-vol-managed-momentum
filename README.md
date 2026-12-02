@@ -16,7 +16,7 @@ pip install -r requirements.txt
 | 1 | `01_get_data.py` | Kyle (Person 2) | Ken French Data Library (download) | `data/raw/*.zip`, `data/clean/*.csv`, `data/DATA_REPORT.md` |
 | 2 | `02_data_summary.py` | Kyle (Person 2) | `data/clean/merged_*.csv` | `outputs/data_summary.md`, `outputs/*.png` |
 | 3 | `03_get_momentum_deciles.py` | Kyle (Person 2) | Ken French 10 momentum deciles (download) | `data/clean/mom10_*.csv`, section in `DATA_REPORT.md` |
-| 4 | `04_dev_example.py` | Kyle (Person 2) | `data/clean/*.csv`, **1927-1999 only** | `outputs/dev_example.md` |
+| 4 | `04_dev_example.py` | Kyle (Person 2), Aryan (Person 3) review and changes| `data/clean/*.csv`, **1927-1999 only** | `outputs/dev_example.md` |
 | 5 | `05_evaluate.py` | Kyle (Person 2), run Nov 30; Aryan (Person 3) to review | `data/clean/*.csv` | `outputs/evaluation_results.md`, `outputs/eval_*` |
 | 6 | `06_posthoc_diagnostics.py` | Kyle (Person 2) | `outputs/eval_monthly_series.csv` (and `data/clean/merged_*.csv`, 1927-1999 only) | `outputs/posthoc_diagnostics.md`, `outputs/posthoc_diagnostics.json` |
 
