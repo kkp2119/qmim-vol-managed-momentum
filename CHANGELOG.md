@@ -6,6 +6,11 @@
 - Clarified that CSVs are read before development-period filtering. A future authorized evaluation rerun now writes all
   artifacts to a separate run folder rather than overwriting the original series, tables, or figures.
 - The official evaluation was not rerun, and its report and artifacts were not changed by this review.
+- Merged into main on 2026-12-01 (Kyle) after checks: unit tests pass; the development self-check
+  passes; re-running steps 4 and 6 reproduces outputs/dev_example.md and outputs/posthoc_diagnostics.*
+  unchanged. The drawdown correction does not change the drawdowns that can be recomputed from the
+  saved monthly series (57.78, 38.71, 65.67, 13.01 and 36.53; 30.48 and 49.06 without the crash
+  months). Drawdowns for the 21- and 252-day windows and the secondary table were not recomputed.
 
 ## 2026-11-30, later (Kyle)
 - Added `06_posthoc_diagnostics.py` and `outputs/posthoc_diagnostics.md` / `.json`: post hoc diagnostics for the final
