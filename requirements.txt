@@ -1,4 +1,4 @@
-pandas
-numpy
-requests
-matplotlib
+pandas==3.0.6
+numpy==2.5.4
+requests==2.34.2
+matplotlib==3.11.2

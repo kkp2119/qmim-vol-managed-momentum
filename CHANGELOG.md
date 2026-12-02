@@ -11,6 +11,8 @@
   unchanged. The drawdown correction does not change the drawdowns that can be recomputed from the
   saved monthly series (57.78, 38.71, 65.67, 13.01 and 36.53; 30.48 and 49.06 without the crash
   months). Drawdowns for the 21- and 252-day windows and the secondary table were not recomputed.
+- Pinned package versions in requirements.txt to those used for the evaluation run
+  (pandas 3.0.6, numpy 2.5.4, matplotlib 3.11.2, requests 2.34.2; Python 3.14.7).
 
 ## 2026-11-30, later (Kyle)
 - Added `06_posthoc_diagnostics.py` and `outputs/posthoc_diagnostics.md` / `.json`: post hoc diagnostics for the final

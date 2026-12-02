@@ -9,6 +9,7 @@ python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
+The results in this repository were produced with Python 3.14.7 and the package versions pinned in `requirements.txt`.
 
 ## Run sequence
 | Step | Script | Owner | Input | Output |
