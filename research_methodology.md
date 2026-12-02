@@ -12,7 +12,7 @@ Excluding January 2001 and March through May 2009 reduced the estimated net Shar
 
 ### Data and timing limitations:
 
-We use daily UMD from the Kenneth R. French Data Library to estimate volatility over the last 126 trading days through the previous month-end. We use the published monthly UMD series to measure the following month’s return. This keeps the holding month’s returns out of the signal. A live test would also need to verify when the daily inputs were actually available and when the position could first have been traded. The published factor is a research benchmark, and implementation costs are modeled assumptions. Detail for Daily Momentum Factor (Mom)
+We use daily UMD from the Kenneth R. French Data Library to estimate volatility over the last 126 trading days through the previous month-end. We use the published monthly UMD series to measure the following month’s return. This keeps the holding month’s returns out of the signal. A live test would also need to verify when the daily inputs were actually available and when the position could first have been traded. The published factor is a research benchmark, and implementation costs are modeled assumptions.
 
 ### Future research:
 
