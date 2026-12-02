@@ -1,5 +1,11 @@
 # Change log
 
+## 2026-12-01, later (Kyle)
+- Added `Presentation/QMIM_Group1_Final_Presentation_v2.pdf`: presentation slides, version 2 (10 main slides and
+  appendix A1-A6), exported from PowerPoint. Numbers come from `outputs/evaluation_results.md` and
+  `outputs/posthoc_diagnostics.md`; no code, data or results changed. Draft for team confirmation before the
+  Dec 3 results freeze. The earlier draft `QMIM_Group1_Presentatation_NewFinal.pptx` is kept for reference.
+
 ## 2026-12-01 (backtest review)
 - Corrected maximum drawdown to include initial wealth as a peak and aligned the drawdown chart with the calculation.
   Added synthetic-data checks for strategy timing, exposure, baseline and cost mechanics, drawdown, and rerun isolation.
