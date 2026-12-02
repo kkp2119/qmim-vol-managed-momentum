@@ -26,7 +26,14 @@ python 05_evaluate.py --sample dev    # self-check on 1927-1999 only; must print
 python 05_evaluate.py --sample eval   # evaluation run, 2000-01 to 2026-08; repeats the self-check first
 ```
 The evaluation is run once: if `outputs/evaluation_results.md` exists, the script refuses to run. A correction needs
-`--rerun "reason"` and a CHANGELOG entry.
+`--rerun "reason"` and a CHANGELOG entry. Any authorized rerun writes its report, series, table, headline JSON, and
+figures to a new `outputs/runs/evaluation-*/` directory; the original evaluation artifacts remain in place.
+
+Run the focused strategy and backtest checks without running the evaluation:
+```bash
+python -m unittest discover -s tests -v
+```
+These tests use synthetic data and check timing, exposure, the baseline, costs, drawdown, and output isolation.
 
 The numbers from step 6 are post hoc: they were computed after the evaluation run from the saved monthly series and
 are not pre-specified tests.
@@ -41,7 +48,8 @@ are not pre-specified tests.
 - **Development period = 1927-1999; evaluation period = 2000-01 to 2026-08.** The specification was frozen at the design
   review (Nov 12, 2026). The evaluation sample was opened on 2026-11-30 by `05_evaluate.py` (one run, code at commit
   `ed24db8`; results in `outputs/evaluation_results.md`). `04_dev_example.py` still truncates every input at 1999-12-31
-  and asserts it.
+  and asserts it. Both step 4 and step 5 read each full CSV into memory before filtering the development inputs;
+  observations after the development cutoff are excluded from the development calculations.
 
 ## Folders
 - `data/raw/`: original Ken French zip files (public data, kept for reproducibility)

@@ -1,5 +1,12 @@
 # Change log
 
+## 2026-12-01 (backtest review)
+- Corrected maximum drawdown to include initial wealth as a peak and aligned the drawdown chart with the calculation.
+  Added synthetic-data checks for strategy timing, exposure, baseline and cost mechanics, drawdown, and rerun isolation.
+- Clarified that CSVs are read before development-period filtering. A future authorized evaluation rerun now writes all
+  artifacts to a separate run folder rather than overwriting the original series, tables, or figures.
+- The official evaluation was not rerun, and its report and artifacts were not changed by this review.
+
 ## 2026-11-30, later (Kyle)
 - Added `06_posthoc_diagnostics.py` and `outputs/posthoc_diagnostics.md` / `.json`: post hoc diagnostics for the final
   slides (return decomposition, crash losses at equal volatility, underlying-cost thresholds, development-sample

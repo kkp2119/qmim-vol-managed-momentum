@@ -7,8 +7,8 @@ For the data and research-design review (due Nov 12). Runs the full pipeline onc
 If data/clean/mom10_*.csv exist (03_get_momentum_deciles.py), it also runs the secondary
 leg-level specification (inverse-volatility weights inside each momentum leg).
 
-The evaluation period (2000-01 onward) is never loaded: every input is truncated at DEV_END
-immediately after reading, and the script asserts this.
+Each full input CSV is read into memory and immediately filtered to DEV_END; the resulting
+data used in the development calculations excludes the evaluation period.
 
 Run:    python 04_dev_example.py
 Output: outputs/dev_example.md (and printed to the console)
@@ -39,7 +39,7 @@ CLEAN, OUT = HERE / "data" / "clean", HERE / "outputs"
 
 def load(name: str, col: str | None = None) -> pd.DataFrame | pd.Series:
     df = pd.read_csv(CLEAN / f"{name}.csv", index_col=0, parse_dates=True).loc[:DEV_END]
-    assert df.index.max() <= pd.Timestamp(DEV_END), "evaluation data must not be loaded"
+    assert df.index.max() <= pd.Timestamp(DEV_END), "development data must end by DEV_END"
     return df[col] if col else df
 
 
@@ -81,12 +81,14 @@ def newey_west_alpha(y: pd.Series, x: pd.Series) -> tuple[float, float, float, i
 
 def stats(r: pd.Series) -> dict:
     wealth = (1 + r).cumprod()
+    # Include the starting value of 1 as a possible peak, even if month one loses money.
+    peak = wealth.cummax().clip(lower=1.0)
     return {
         "mean % p.a.": 1200 * r.mean(),
         "vol % p.a.": 100 * np.sqrt(12) * r.std(),
         "Sharpe": np.sqrt(12) * r.mean() / r.std(),
         "worst month %": 100 * r.min(),
-        "max drawdown %": 100 * (1 - wealth / wealth.cummax()).max(),
+        "max drawdown %": 100 * (1 - wealth / peak).max(),
     }
 
 

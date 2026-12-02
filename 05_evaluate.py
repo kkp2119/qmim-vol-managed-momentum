@@ -17,7 +17,8 @@ Run:
   python 05_evaluate.py --sample dev    # self-check on 1927-1999 ONLY; must reproduce outputs/dev_example.md
   python 05_evaluate.py --sample eval   # the evaluation run; it first repeats the self-check and stops if it fails
 The evaluation is run once. If outputs/evaluation_results.md already exists the script refuses to run;
-a correction needs  --rerun "reason"  (the old report is kept as *.superseded-<time>.md) and a CHANGELOG entry.
+a correction needs  --rerun "reason"  and a CHANGELOG entry. A rerun writes all artifacts to a new
+directory under outputs/runs/, preserving the original report, series, tables, and figures.
 
 Output (eval): outputs/evaluation_results.md, eval_results_table.csv, eval_monthly_series.csv,
                eval_headline.json, eval_cumulative.png, eval_exposure.png, eval_drawdown.png
@@ -30,6 +31,7 @@ import importlib.util
 import json
 import subprocess
 import sys
+import tempfile
 from datetime import datetime
 from pathlib import Path
 
@@ -49,7 +51,7 @@ FIN = dv.FIN_SPREAD + dv.BORROW_FEE
 
 # ---------------------------------------------------------------- sample and test design (design review, Section 3)
 DEV_END, EVAL_START, EVAL_END = pd.Period("1999-12", "M"), pd.Period("2000-01", "M"), pd.Period("2026-08", "M")
-DATA_END = {"dev": "1999-12-31", "eval": "2026-08-31"}       # nothing after this date is read
+DATA_END = {"dev": "1999-12-31", "eval": "2026-08-31"}       # analysis is filtered to these end dates
 ROBUST_WINDOWS = (21, 252)
 CRASH = {"dev": ["1932-07", "1932-08"], "eval": ["2001-01", "2009-03", "2009-04", "2009-05"]}
 BLOCK, N_BOOT, SEED = 12, 10_000, 5220
@@ -67,7 +69,7 @@ RESULT = OUT / "evaluation_results.md"
 # ---------------------------------------------------------------- helpers
 def read(name: str, end: str) -> pd.DataFrame:
     df = pd.read_csv(CLEAN / f"{name}.csv", index_col=0, parse_dates=True).loc[:end]
-    assert df.index.max() <= pd.Timestamp(end), f"{name}: data after {end} must not be loaded"
+    assert df.index.max() <= pd.Timestamp(end), f"{name}: filtered data must end by {end}"
     return df
 
 
@@ -349,7 +351,7 @@ def report(res: dict, meta: list[str]) -> str:
 INK, INK2, GRID, AXIS, BLUE, ORANGE, BAND = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#257de0", "#f47230", "#efefef"
 
 
-def figures(res: dict, prefix: str) -> list[str]:
+def figures(res: dict, prefix: str, output_dir: Path = OUT) -> list[str]:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -406,7 +408,7 @@ def figures(res: dict, prefix: str) -> list[str]:
     ax.yaxis.set_minor_locator(ticker.NullLocator())
     end_labels(ax, [(wM.iloc[-1], f"Managed ${wM.iloc[-1]:.2f}", BLUE), (wB.iloc[-1], f"Baseline ${wB.iloc[-1]:.2f}", ORANGE)])
     files.append(f"{prefix}_cumulative.png")
-    fig.savefig(OUT / files[-1], facecolor="white")
+    fig.savefig(output_dir / files[-1], facecolor="white")
     plt.close(fig)
 
     # 2. exposure
@@ -419,11 +421,11 @@ def figures(res: dict, prefix: str) -> list[str]:
     end_labels(ax, [(s.k.iloc[-1], "Managed k", BLUE), (res["k_bar"], "Baseline k_bar", ORANGE)])
     ax.text(t[0], K_MAX * 1.015, f"cap k_max = {K_MAX:g}", fontsize=9, color=INK2, va="bottom", ha="left")
     files.append(f"{prefix}_exposure.png")
-    fig.savefig(OUT / files[-1], facecolor="white")
+    fig.savefig(output_dir / files[-1], facecolor="white")
     plt.close(fig)
 
     # 3. drawdown
-    dd = lambda w: 100 * (w / w.cummax() - 1)
+    dd = lambda w: 100 * (w / w.cummax().clip(lower=1.0) - 1)
     fig, ax = base("Drawdown from the previous peak", f"Percent, {costs}")
     ax.plot(t, dd(wM), color=BLUE, linewidth=2)
     ax.plot(t, dd(wB), color=ORANGE, linewidth=2)
@@ -431,28 +433,30 @@ def figures(res: dict, prefix: str) -> list[str]:
     end_labels(ax, [(dd(wM).iloc[-1], f"Managed, max {res['test3']['mdd_M']:.0f}%", BLUE),
                     (dd(wB).iloc[-1] - 1e-9, f"Baseline, max {res['test3']['mdd_B']:.0f}%", ORANGE)])
     files.append(f"{prefix}_drawdown.png")
-    fig.savefig(OUT / files[-1], facecolor="white")
+    fig.savefig(output_dir / files[-1], facecolor="white")
     plt.close(fig)
     return files
 
 
 # ---------------------------------------------------------------- output
 def write(res: dict, prefix: str, report_path: Path, meta: list[str]) -> None:
-    OUT.mkdir(exist_ok=True)
+    output_dir = report_path.parent
+    output_dir.mkdir(parents=True, exist_ok=True)
     s = res.pop("_series")
-    pd.DataFrame(res["table"]).set_index("strategy").to_csv(OUT / f"{prefix}_results_table.csv", float_format="%.4f")
+    pd.DataFrame(res["table"]).set_index("strategy").to_csv(output_dir / f"{prefix}_results_table.csv", float_format="%.4f")
     out = s[["r", "sig", "k", "gross", "net_M", "k_bar", "base", "net_B"]].rename(
         columns={"r": "UMD", "sig": "sigma_hat", "gross": "managed_gross", "net_M": "managed_net",
                  "base": "baseline_gross", "net_B": "baseline_net"})
     out.index.name = "month"
-    out.to_csv(OUT / f"{prefix}_monthly_series.csv", float_format="%.6f")
+    out.to_csv(output_dir / f"{prefix}_monthly_series.csv", float_format="%.6f")
     res["_series"] = s
-    figs = figures(res, prefix)
+    figs = figures(res, prefix, output_dir)
     res.pop("_series")
-    (OUT / f"{prefix}_headline.json").write_text(json.dumps(res, indent=2, default=float))
+    (output_dir / f"{prefix}_headline.json").write_text(json.dumps(res, indent=2, default=float))
+    display_dir = output_dir.relative_to(HERE).as_posix()
     text = report(res, meta) + "\n" + "\n".join(
-        ["## 10. Files written", f"- outputs/{prefix}_results_table.csv, outputs/{prefix}_monthly_series.csv, "
-         f"outputs/{prefix}_headline.json", "- " + ", ".join(f"outputs/{f}" for f in figs), ""])
+        ["## 10. Files written", f"- {display_dir}/{prefix}_results_table.csv, {display_dir}/{prefix}_monthly_series.csv, "
+         f"{display_dir}/{prefix}_headline.json", "- " + ", ".join(f"{display_dir}/{f}" for f in figs), ""])
     report_path.write_text(text)
     print(text)
 
@@ -470,12 +474,12 @@ def main() -> None:
         sys.exit(f"outputs/{RESULT.name} already exists. The evaluation is run once. If a correction is required, "
                  'run again with  --rerun "reason"  and record it in CHANGELOG.md.')
 
-    # 1. development data only: self-check before anything from 2000 onward is read
+    # 1. Self-check uses data filtered to the development period (full CSVs are read first).
     dev = analyse("dev")
     bad = selfcheck(dev)
     if bad:
         sys.exit("SELF-CHECK FAILED (development numbers differ from outputs/dev_example.md):\n  " + "\n  ".join(bad)
-                 + "\nThe evaluation sample was NOT opened.")
+                 + "\nEvaluation-period observations were not used in the self-check.")
     print("SELF-CHECK PASSED: development numbers match outputs/dev_example.md "
           f"(k_bar {dev['k_bar']:.3f}, net Sharpe {dev['sr']['net_M']:.2f} vs {dev['sr']['net_B']:.2f}, "
           f"t(alpha) {dev['test1']['t_alpha']:.2f}).\n")
@@ -490,14 +494,14 @@ def main() -> None:
         f"evaluation sample is {res['first']}..{res['last']} ({res['months']} months), expected {T_EVAL}"
     assert res["test1"]["L"] == L_EVAL, f"HAC lag is {res['test1']['L']}, the design review states {L_EVAL}"
     assert abs(res["k_bar"] - dev["k_bar"]) < 1e-12, "k_bar must be the development value"
+    report_path = RESULT
     if args.rerun:
-        old = RESULT.with_name(f"evaluation_results.superseded-{datetime.now():%Y%m%d-%H%M}.md")
-        if RESULT.exists():
-            RESULT.rename(old)
-            meta.append(f"RE-RUN. Reason: {args.rerun}. The earlier report is kept as outputs/{old.name}.")
-        else:
-            meta.append(f"Run with --rerun. Reason given: {args.rerun}.")
-    write(res, "eval", RESULT, meta)
+        runs_dir = OUT / "runs"
+        runs_dir.mkdir(parents=True, exist_ok=True)
+        run_dir = Path(tempfile.mkdtemp(prefix="evaluation-", dir=runs_dir))
+        report_path = run_dir / RESULT.name
+        meta.append(f"RE-RUN. Reason: {args.rerun}. Original evaluation artifacts remain in outputs/.")
+    write(res, "eval", report_path, meta)
 
 
 if __name__ == "__main__":
