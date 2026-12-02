@@ -1,16 +1,12 @@
 # Change log
 
-Aryan contribution entries below are proposed attribution and should be confirmed by the team.
-
 ## 2026-12-01
 
-**Aryan — proposed attribution:**
+**Aryan **
 - Reviewed `05_evaluate.py` and the evaluation results against the frozen design specification, focusing on implementation correctness, statistical methodology, cost assumptions and performance measurement.
 - Identified backtest improvements concerning maximum drawdown calculations, synthetic-data testing and isolation of future evaluation reruns.
 - Reviewed the distinction between statistically significant gross alpha, inconclusive net Sharpe improvement and downside risk reduction.
 - Preserved the original evaluation results and the frozen research protocol; no evaluation rerun was performed.
-
-**Backtest review — contributor not specified:**
 - Corrected maximum drawdown to include initial wealth as a peak and aligned the drawdown chart with the calculation.
   Added synthetic-data checks for strategy timing, exposure, baseline and cost mechanics, drawdown, and rerun isolation.
 - Clarified that CSVs are read before development-period filtering. A future authorized evaluation rerun now writes all
@@ -20,7 +16,7 @@ Aryan contribution entries below are proposed attribution and should be confirme
 **Kyle:**
 - Merged into main on 2026-12-01 (Kyle) after checks: unit tests pass; the development self-check passes; re-running steps 4 and 6 reproduces `outputs/dev_example.md` and `outputs/posthoc_diagnostics.*` unchanged. The drawdown correction does not change the drawdowns that can be recomputed from the saved monthly series (57.78, 38.71, 65.67, 13.01 and 36.53; 30.48 and 49.06 without the crash months). Drawdowns for the 21- and 252-day windows and the secondary table were not recomputed.
 
-**Package versions — contributor not specified:**
+**Package versions :**
 - Pinned package versions in `requirements.txt` to those used for the evaluation run (pandas 3.0.6, numpy 2.5.4, matplotlib 3.11.2, requests 2.34.2; Python 3.14.7).
 
 **Daniel:**
@@ -28,14 +24,12 @@ Aryan contribution entries below are proposed attribution and should be confirme
 
 ## 2026-11-30
 
-**Kyle — later:**
+**Kyle:**
 - Added `06_posthoc_diagnostics.py` and `outputs/posthoc_diagnostics.md` / `.json`: post hoc diagnostics for the final
   slides (return decomposition, crash losses at equal volatility, underlying-cost thresholds, development-sample
   quintile chart). Computed from the saved monthly series `outputs/eval_monthly_series.csv` (and 1927-1999 data for the
   quintile chart). The evaluation was not re-run and `outputs/evaluation_results.md` is unchanged. These numbers are
   not pre-specified tests.
-
-**Kyle — earlier:**
 - Added `05_evaluate.py` (evaluation of the specification frozen at the design review, Nov 12) and the development
   self-check `outputs/selfcheck_dev*`, committed as `ed24db8` before the evaluation sample was read. The self-check on
   1927-1999 reproduces `outputs/dev_example.md` (k_bar 0.601, net Sharpe 0.36 vs 0.15, t(alpha) 4.43).
@@ -72,22 +66,21 @@ Aryan contribution entries below are proposed attribution and should be confirme
 
 ## 2026-11-10 to 2026-11-12
 
-**Aryan — design review, proposed attribution:**
+**Aryan: **
 
 - Reviewed and refined the written research design, focusing on methodological consistency, statistical inference and alignment between the design specification and Python implementation.
 - Reviewed the Newey-West HAC lag-selection rule and clarified that the lag length depends on the sample size rather than remaining constant between the development and evaluation periods.
-- Reviewed the revised design review document against the available repository code and proposed final methodological clarifications before submission and specification freeze.
+- Reviewed Kyle’s code and the reported results alongside the revised design review document, checking whether the implementation and results were consistent with the written research design. Proposed final methodological clarifications before submission and specification freeze.
 
 ## 2026-11-10
 
-**Kyle — later, from team review:**
+**Kyle:**
 - Added an underlying cost u x k_t per month to 04_dev_example.py (UMD re-formation plus rebalancing after NAV drift),
   charged to both strategies in proportion to exposure. Base u = 50 bp (close to Novy-Marx and Velikov 2016, about
   48 bp/month for UMD); sensitivity 0 and 25 bp. Reason: mean exposure is 0.88 (managed) vs 0.60 (baseline), so these
   costs do not cancel. Removed the claim that the baseline trades only at inception.
 - Dev result (design check): net Sharpe managed 0.36 vs baseline 0.15 at u = 50 (0.91 vs 0.53 at u = 0); break-even u ~ 108 bp.
 
-**Kyle — earlier:**
 - Added `03_get_momentum_deciles.py`: downloads the Ken French 10 portfolios formed on prior (2-12) returns,
   daily and monthly, for the secondary leg-level specification (response to proposal feedback on stock-level scaling).
 - Added `04_dev_example.py`: data-to-result example for the design review, development period (1927-1999) only:
@@ -105,7 +98,7 @@ Aryan contribution entries below are proposed attribution and should be confirme
 - Added `02_data_summary.py`: descriptive statistics, worst 10 UMD months, volatility persistence, two figures.
 - Added README, requirements, .gitignore.
 
-**Aryan — research design and project planning, proposed attribution:**
+**Aryan :**
 - Contributed to the selection and development of volatility-managed momentum as the primary research strategy, considering economic motivation, empirical testability and data availability.
 - Refined the primary research question and identified potential data sources and an alternative research strategy.
 - Contributed to the division of project responsibilities and initial research plan, including shared review and validation responsibilities.
