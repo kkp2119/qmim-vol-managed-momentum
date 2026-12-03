@@ -58,6 +58,8 @@ are not pre-specified tests.
 - `outputs/`: tables and figures
 - `research_methodology.md`: plain-language note on the rationale, what the tests establish,
   limitations and future work (Daniel)
+- `cost_assumptions.md`: cost and financing assumptions, their sources, cost results and the
+  recommendation (Jai)
 
 ## Disclosure
 Generative AI tools (Claude) were used to help draft code and documentation; all outputs were checked by the team.
