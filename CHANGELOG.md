@@ -1,5 +1,22 @@
 # Change log
 
+## 2026-12-03 (Aryan; written on the `aryan` branch on Dec 1, merged Dec 3)
+Review work that was not logged at the time: most of it did not require a push (reviews were sent to Kyle), so it is
+recorded here.
+- Dec 1 (backtest review):
+  - Reviewed `05_evaluate.py` and the evaluation results against the frozen design specification, focusing on implementation correctness, statistical methodology, cost assumptions and performance measurement.
+  - Identified backtest improvements concerning maximum drawdown calculations, synthetic-data testing and isolation of future evaluation reruns.
+  - Reviewed the distinction between statistically significant gross alpha, inconclusive net Sharpe improvement and downside risk reduction.
+  - Preserved the original evaluation results and the frozen research protocol; no evaluation rerun was performed.
+- Nov 10-12 (design review):
+  - Reviewed and refined the written research design, focusing on methodological consistency, statistical inference and alignment between the design specification and Python implementation.
+  - Reviewed the Newey-West HAC lag-selection rule and clarified that the lag length depends on the sample size rather than remaining constant between the development and evaluation periods.
+  - Reviewed Kyle's code and the reported results alongside the revised design review document, checking whether the implementation and results were consistent with the written research design. Proposed final methodological clarifications before submission and specification freeze.
+- October (proposal and research plan):
+  - Contributed to the selection and development of volatility-managed momentum as the primary research strategy, considering economic motivation, empirical testability and data availability.
+  - Refined the primary research question and identified potential data sources and an alternative research strategy.
+  - Contributed to the division of project responsibilities and initial research plan, including shared review and validation responsibilities.
+
 ## 2026-12-03 (Kyle)
 - Added `ResearchPlan/QMIM_Group1_Research_Plan.pdf`: the one-page research plan as submitted on Oct 29, 2026,
   unchanged. It contains the recommendation rule applied in `cost_assumptions.md`. Added the `ResearchPlan/`,
