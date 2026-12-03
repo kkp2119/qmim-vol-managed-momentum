@@ -1,5 +1,11 @@
 # Change log
 
+## 2026-12-02 (Jai)
+- Added `cost_assumptions.md`: the cost and financing assumptions (frozen Nov 12), their sources, how they changed before
+  the freeze, what the evaluation shows about costs, and the recommendation from the rule in the research plan (Revise).
+  Documentation only; no code, data or results changed. A few extra numbers (Sharpe-equal break-even c of about 85 bp and
+  a financing sensitivity table) were computed from `outputs/eval_monthly_series.csv` and are labelled post hoc.
+
 ## 2026-12-01, later (Kyle)
 - Added `Presentation/QMIM_Group1_Final_Presentation_v2.pdf`: presentation slides, version 2 (10 main slides and
   appendix A1-A6), exported from PowerPoint. Numbers come from `outputs/evaluation_results.md` and
