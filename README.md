@@ -53,6 +53,9 @@ are not pre-specified tests.
   observations after the development cutoff are excluded from the development calculations.
 
 ## Folders
+- `ResearchPlan/`: one-page research plan as submitted on Oct 29, 2026
+- `DesignReview/`: data and research-design review (Nov 12, 2026); the specification was frozen here
+- `Presentation/`: final presentation slides
 - `data/raw/`: original Ken French zip files (public data, kept for reproducibility)
 - `data/clean/`: parsed CSVs
 - `outputs/`: tables and figures

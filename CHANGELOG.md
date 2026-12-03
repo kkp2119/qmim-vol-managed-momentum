@@ -1,5 +1,11 @@
 # Change log
 
+## 2026-12-02, later (Kyle)
+- Added `ResearchPlan/QMIM_Group1_Research_Plan.pdf`: the one-page research plan as submitted on Oct 29, 2026,
+  unchanged. It contains the recommendation rule applied in `cost_assumptions.md`. Added the `ResearchPlan/`,
+  `DesignReview/` and `Presentation/` folders to the README folder list. Documentation only; no code, data or
+  results changed.
+
 ## 2026-12-02 (Jai)
 - Added `cost_assumptions.md`: the cost and financing assumptions (frozen Nov 12), their sources, how they changed before
   the freeze, what the evaluation shows about costs, and the recommendation from the rule in the research plan (Revise).
