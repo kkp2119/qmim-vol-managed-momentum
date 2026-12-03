@@ -1,5 +1,19 @@
 # Change log
 
+## 2026-12-03, later (Kyle)
+- Merged Patrick's review of slides 7-8 (PR #2). Slide 7 shows both strategies' returns in Jan 2001 and Apr 2009
+  and the net drawdown gap as run (29.1 points) and at matched volatility (11.4 points, post hoc). Slide 8 shows
+  the before-cost alpha with 95% intervals next to the after-cost Sharpe difference. The 21- and 252-day alpha
+  intervals were not printed by `05_evaluate.py`; they are computed after the run with the script's formula
+  (alpha ± 1.96 × alpha / t) from the estimates saved in `outputs/eval_headline.json`.
+- Final slides for the results freeze: `Presentation/QMIM_Group1_Final_Presentation_v3.pdf` (exported from
+  PowerPoint) and `.pptx`. Over Patrick's version, slide 8 adds a line on the course feedback (inverse-volatility
+  vs equal weights inside the legs, before costs: Sharpe 0.31 vs 0.32) and the slide 7 notes keep the January 2001
+  failure case. Replaces the v2 files, which remain in the history. No code, data or results changed.
+- Slide 1 (edited in PowerPoint for v3): the alpha label now reads "annual alpha before costs relative to UMD",
+  and the crash statistic compares the managed worst month (−10.6%) with the baseline at matched volatility
+  (−13.3%, post hoc) instead of the raw baseline (−21.0%). The raw Test 3 comparison stays on slide 7.
+
 ## 2026-12-03 (Aryan; written on the `aryan` branch on Dec 1, merged Dec 3)
 Review work that was not logged at the time: most of it did not require a push (reviews were sent to Kyle), so it is
 recorded here.
