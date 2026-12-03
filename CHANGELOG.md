@@ -1,10 +1,13 @@
 # Change log
 
-## 2026-12-02, later (Kyle)
+## 2026-12-03 (Kyle)
 - Added `ResearchPlan/QMIM_Group1_Research_Plan.pdf`: the one-page research plan as submitted on Oct 29, 2026,
   unchanged. It contains the recommendation rule applied in `cost_assumptions.md`. Added the `ResearchPlan/`,
   `DesignReview/` and `Presentation/` folders to the README folder list. Documentation only; no code, data or
   results changed.
+- Merged Daniel's update to `research_methodology.md` (commit 1c4093b): how each of the three papers motivates
+  the design, the 12% to 6% target change, and why the baseline k_bar is 0.601. Numbers checked against
+  `outputs/dev_example.md` and `outputs/posthoc_diagnostics.md`; removed a stray "$". Documentation only.
 
 ## 2026-12-02 (Jai)
 - Added `cost_assumptions.md`: the cost and financing assumptions (frozen Nov 12), their sources, how they changed before

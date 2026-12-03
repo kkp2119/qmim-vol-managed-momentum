@@ -20,7 +20,7 @@ They show that across several factors, including momentum, higher volatility doe
 
 We want to test whether changing our UMD exposure month to month adds value compared with holding a smaller position all the time. A full-size UMD position took more risk in development, so it could have larger losses simply because the position was bigger.
 
-To make the comparison fairer, we match the two strategies’ volatility in the development period. Full-size UMD had **15.73%** annualized volatility and the managed strategy had **9.46%**. A fixed position scales volatility in proportion to its size, so we set k = 9.46/15.73 = 0.601$.
+To make the comparison fairer, we match the two strategies’ volatility in the development period. Full-size UMD had **15.73%** annualized volatility and the managed strategy had **9.46%**. A fixed position scales volatility in proportion to its size, so we set k = 9.46/15.73 = 0.601.
 
 We keep that weight fixed throughout evaluation, using only development data to choose it. The two strategies can end up with different realized volatilities during evaluation.
 
